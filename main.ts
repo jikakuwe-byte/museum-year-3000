@@ -12,4 +12,11 @@ function jokeLine(): string {
   return "Plastic fork (21st century). Used once, kept forever: our ancestors ate with these, then buried them for the future to find.";
 }
 
-console.log(jokeLine());
+const line = jokeLine();
+// The brief caps the label at a single line of at most 200 characters:
+// fail loudly instead of silently printing a label that breaks the rules.
+if (line.length > 200 || line.includes("\n")) {
+  throw new Error("Museum label breaks the one-line, 200-character brief.");
+}
+
+console.log(line);
